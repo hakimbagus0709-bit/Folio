@@ -1,0 +1,6 @@
+{
+  "name": "Folio — Curated Digital Bookstore",
+  "description": "A curated digital bookstore featuring timeless non-fiction across strategy, finance, design, and deep focus—built for thoughtful readers and Pinterest booklists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
