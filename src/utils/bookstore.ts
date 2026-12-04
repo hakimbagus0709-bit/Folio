@@ -1,6 +1,6 @@
 import { Book, Lang, SortOption } from '../data/books';
 
-export const ASSOCIATE_TAG = 'folioaffiliate-20';
+export const ASSOCIATE_TAG = 'foliocollecti-20';
 
 export function buildAmazonUrl(
   book: Book,

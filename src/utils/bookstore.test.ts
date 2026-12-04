@@ -10,13 +10,14 @@ import {
 } from './bookstore';
 
 test('buildAmazonUrl encodes title, author, and silent associate tag', () => {
+  assert.equal(ASSOCIATE_TAG, 'foliocollecti-20');
   const defaultUrl = buildAmazonUrl(BOOKS[0]);
   assert.equal(
     defaultUrl,
-    `https://www.amazon.com/s?k=Atomic%20Habits%20James%20Clear%20book&tag=${ASSOCIATE_TAG}`
+    'https://www.amazon.com/s?k=Atomic%20Habits%20James%20Clear%20book&tag=foliocollecti-20'
   );
   const fallbackUrl = buildAmazonUrl(BOOKS[0], '');
-  assert.ok(fallbackUrl.includes(`tag=${ASSOCIATE_TAG}`));
+  assert.ok(fallbackUrl.includes('tag=foliocollecti-20'));
 });
 
 test('getFilteredBooks filters by category, search in active language, and sorts', () => {
