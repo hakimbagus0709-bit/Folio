@@ -1,6 +1,5 @@
 import { Bookmark, Copy, ExternalLink, Trash2, X } from 'lucide-react';
 import { Book, I18N, Lang } from '../data/books';
-import { buildAmazonUrl } from '../utils/bookstore';
 
 interface SavedDrawerProps {
   isOpen: boolean;
@@ -90,12 +89,12 @@ export function SavedDrawer({
                     {book.author}
                   </p>
                   <a
-                    href={buildAmazonUrl(book)}
+                    href={book.buyUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 hover:underline mt-1"
                   >
-                    <span>{t.buyAmazonShort}</span>
+                    <span>{t.buyRetailerShort}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>

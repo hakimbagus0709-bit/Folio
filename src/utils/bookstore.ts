@@ -1,16 +1,5 @@
 import { Book, Lang, SortOption } from '../data/books';
 
-export const ASSOCIATE_TAG = 'foliocollecti-20';
-
-export function buildAmazonUrl(
-  book: Book,
-  associateTag: string = ASSOCIATE_TAG
-): string {
-  const q = encodeURIComponent(`${book.title} ${book.author} book`);
-  const tag = encodeURIComponent(associateTag || ASSOCIATE_TAG);
-  return `https://www.amazon.com/s?k=${q}&tag=${tag}`;
-}
-
 export function getFilteredBooks(
   books: Book[],
   options: {
@@ -42,15 +31,9 @@ export function getFilteredBooks(
   return list;
 }
 
-export function buildSavedListCopy(
-  savedBooks: Book[],
-  associateTag: string = ASSOCIATE_TAG
-): string {
+export function buildSavedListCopy(savedBooks: Book[]): string {
   return savedBooks
-    .map(
-      (b, i) =>
-        `${i + 1}. ${b.title} (${b.author}) — ${buildAmazonUrl(b, associateTag)}`
-    )
+    .map((b, i) => `${i + 1}. ${b.title} (${b.author}) — ${b.buyUrl}`)
     .join('\n');
 }
 
@@ -58,4 +41,19 @@ export function toggleBookId(savedIds: string[], bookId: string): string[] {
   return savedIds.includes(bookId)
     ? savedIds.filter((id) => id !== bookId)
     : [...savedIds, bookId];
+}
+
+export function countWords(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+
+export function getEditorialWordCount(book: Book, lang: Lang = 'en'): number {
+  const combined = [
+    book.fullDesc[lang],
+    ...book.takeaways[lang],
+    book.whoShouldRead[lang],
+  ].join(' ');
+  return countWords(combined);
 }

@@ -169,14 +169,14 @@ export default function App() {
 
       <Header
         lang={lang}
-        savedCount={savedIds.length}
+        savedCount={savedBooks.length}
         onToggleLang={handleToggleLang}
         onOpenAbout={() => setInfoModal('about')}
         onOpenSaved={() => setIsSavedDrawerOpen(true)}
       />
 
       <main id="top" className="flex-1">
-        <HeroSection lang={lang} />
+        <HeroSection lang={lang} bookCount={BOOKS.length} />
 
         <CatalogControls
           lang={lang}
@@ -191,6 +191,7 @@ export default function App() {
 
         <BookGrid
           books={filteredBooks}
+          totalBooks={BOOKS.length}
           lang={lang}
           savedIds={savedIds}
           onOpenBook={(bookId) => setActiveBookId(bookId)}

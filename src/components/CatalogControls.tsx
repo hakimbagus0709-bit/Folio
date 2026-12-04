@@ -1,5 +1,11 @@
 import { Search, X } from 'lucide-react';
-import { BOOKS, CATEGORIES, I18N, Lang, SortOption } from '../data/books';
+import {
+  CATEGORIES,
+  CATEGORY_LABELS_BM,
+  I18N,
+  Lang,
+  SortOption,
+} from '../data/books';
 
 interface CatalogControlsProps {
   lang: Lang;
@@ -83,7 +89,7 @@ export function CatalogControls({
               cat === 'All'
                 ? t.allCategory
                 : lang === 'bm'
-                  ? BOOKS.find((b) => b.category === cat)?.categoryBm || cat
+                  ? CATEGORY_LABELS_BM[cat] || cat
                   : cat;
 
             return (

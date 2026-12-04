@@ -1,9 +1,9 @@
 import { ArrowUpRight, Bookmark, BookX } from 'lucide-react';
 import { Book, I18N, Lang } from '../data/books';
-import { buildAmazonUrl } from '../utils/bookstore';
 
 interface BookGridProps {
   books: Book[];
+  totalBooks: number;
   lang: Lang;
   savedIds: string[];
   onOpenBook: (bookId: string) => void;
@@ -13,6 +13,7 @@ interface BookGridProps {
 
 export function BookGrid({
   books,
+  totalBooks,
   lang,
   savedIds,
   onOpenBook,
@@ -20,6 +21,7 @@ export function BookGrid({
   onResetFilters,
 }: BookGridProps) {
   const t = I18N[lang];
+  const isCatalogEmpty = totalBooks === 0;
 
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
@@ -31,7 +33,6 @@ export function BookGrid({
           {books.map((book) => {
             const isSaved = savedIds.includes(book.id);
             const catLabel = lang === 'bm' ? book.categoryBm : book.category;
-            const amazonUrl = buildAmazonUrl(book);
 
             return (
               <article
@@ -94,18 +95,18 @@ export function BookGrid({
                   <button
                     type="button"
                     onClick={() => onOpenBook(book.id)}
-                    className="glass-pill flex-1 py-2 px-3 rounded-xl text-xs font-medium text-slate-800 text-center cursor-pointer"
+                    className="glass-pill shrink-0 py-2 px-3.5 rounded-xl text-xs font-medium text-slate-800 text-center cursor-pointer"
                   >
                     {t.viewDetails}
                   </button>
                   <a
-                    href={amazonUrl}
+                    href={book.buyUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-2 px-3 rounded-xl text-xs font-medium inline-flex items-center justify-center gap-1.5 transition shadow-sm"
+                    className="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-2 px-3 rounded-xl text-xs font-medium inline-flex items-center justify-center gap-1.5 transition shadow-sm whitespace-nowrap"
                   >
-                    <span>{t.buyAmazonShort}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span>{t.buyRetailerShort}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 </div>
               </article>
@@ -121,19 +122,21 @@ export function BookGrid({
             <BookX className="w-5 h-5" />
           </div>
           <h3 className="text-base font-semibold text-slate-900">
-            {t.emptyTitle}
+            {isCatalogEmpty ? t.emptyCatalogTitle : t.emptyTitle}
           </h3>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
-            {t.emptyDesc}
+            {isCatalogEmpty ? t.emptyCatalogDesc : t.emptyDesc}
           </p>
-          <button
-            id="resetFiltersBtn"
-            type="button"
-            onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 bg-slate-900 text-white text-xs font-medium px-4 py-2 rounded-lg hover:bg-slate-800 transition cursor-pointer"
-          >
-            <span>{t.btnReset}</span>
-          </button>
+          {!isCatalogEmpty ? (
+            <button
+              id="resetFiltersBtn"
+              type="button"
+              onClick={onResetFilters}
+              className="inline-flex items-center gap-1.5 bg-slate-900 text-white text-xs font-medium px-4 py-2 rounded-lg hover:bg-slate-800 transition cursor-pointer"
+            >
+              <span>{t.btnReset}</span>
+            </button>
+          ) : null}
         </div>
       )}
     </section>

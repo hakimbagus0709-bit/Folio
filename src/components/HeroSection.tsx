@@ -3,10 +3,15 @@ import { I18N, Lang } from '../data/books';
 
 interface HeroSectionProps {
   lang: Lang;
+  bookCount: number;
 }
 
-export function HeroSection({ lang }: HeroSectionProps) {
+export function HeroSection({ lang, bookCount }: HeroSectionProps) {
   const t = I18N[lang];
+  const countLabel =
+    bookCount === 1
+      ? `1 ${t.heroImageTitlesSingular}`
+      : `${bookCount} ${t.heroImageTitlesPlural}`;
 
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
@@ -46,7 +51,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
                 {t.heroImageCaption}
               </span>
               <span className="text-[11px] font-medium text-slate-600">
-                {t.heroImageSubcaption}
+                {countLabel}
               </span>
             </div>
           </div>
